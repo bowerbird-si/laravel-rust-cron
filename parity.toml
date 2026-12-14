@@ -27,7 +27,7 @@ count = 183
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-14
 
 # ---------------------------------------------------------------------------
@@ -37,31 +37,63 @@ verified = 2026-12-14
 [[ability]]
 id = "parse.basic"
 upstream = "CronExpression::__construct($expression) / CronExpression::factory($expression)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::parsing_and_formatting_match_php",
+  "conformance/fixtures/parse.json#parse-every-minute",
+  "conformance/fixtures/parse.json#parse-complex-parts",
+  "conformance/fixtures/parse.json#parse-tabs-and-extra-spaces",
+]
 
 [[ability]]
 id = "parse.macros"
 upstream = "Built-in @-macros (@yearly, @annually, @monthly, @weekly, @daily, @midnight, @hourly)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::parsing_and_formatting_match_php",
+  "conformance/fixtures/parse.json#parse-macro-yearly",
+  "conformance/fixtures/parse.json#parse-macro-weekly",
+  "conformance/fixtures/parse.json#parse-macro-mixed-case",
+]
 
 [[ability]]
 id = "parse.validation"
 upstream = "CronExpression::isValidExpression($expression)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::parsing_and_formatting_match_php",
+  "crates/laravel-rust-cron-core/tests/conformance.rs::parsing_limits_include_the_boundary",
+  "conformance/fixtures/parse.json#is-valid-complex-list-range",
+  "conformance/fixtures/parse.json#is-valid-bad-dow-suffix",
+  "conformance/fixtures/parse.json#parse-invalid-six-parts",
+]
 
 [[ability]]
 id = "parse.format"
 upstream = "CronExpression::getExpression($part = null), getParts(), __toString()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::parsing_and_formatting_match_php",
+  "conformance/fixtures/parse.json#parse-leading-zeros",
+  "conformance/fixtures/parse.json#parse-complex-parts",
+]
 
 [[ability]]
 id = "parse.mutate"
 upstream = "CronExpression::setExpression($value), setPart($position, $value)"
-status = "planned"
+status = "covered"
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::mutation_matches_php_with_atomic_failure",
+  "crates/laravel-rust-cron-core/tests/conformance.rs::question_mark_mutation_is_atomic",
+  "conformance/fixtures/parse.json#set-expression-valid",
+  "conformance/fixtures/parse.json#set-expression-invalid-keeps-previous",
+  "conformance/fixtures/parse.json#set-part-valid-hour",
+  "conformance/fixtures/parse.json#set-part-invalid-value",
+]
 
 # ---------------------------------------------------------------------------
 # Cron field syntax
@@ -70,66 +102,134 @@ status = "planned"
 [[ability]]
 id = "field.wildcard_and_question"
 upstream = "Wildcard (*) in all 5 fields and (?) in day-of-month or day-of-week (not both)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::parsing_and_formatting_match_php",
+  "crates/laravel-rust-cron-core/tests/conformance.rs::question_mark_mutation_is_atomic",
+  "conformance/fixtures/parse.json#parse-every-minute",
+  "conformance/fixtures/parse.json#parse-question-mark-dom",
+  "conformance/fixtures/parse.json#parse-question-mark-dow",
+  "conformance/fixtures/parse.json#parse-invalid-double-question-mark",
+]
 
 [[ability]]
 id = "field.lists_ranges_steps"
 upstream = "Comma lists, ranges, stepped ranges, and large-step wrap-around"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::next_and_previous_dates_match_php",
+  "crates/laravel-rust-cron-core/tests/conformance.rs::due_minute_matches_php",
+  "conformance/fixtures/schedule.json#next-csv-hours",
+  "conformance/fixtures/schedule.json#next-range-and-day-step",
+  "conformance/fixtures/schedule.json#next-large-step-month-wrap",
+  "conformance/fixtures/schedule.json#next-step-equal-range-end-0-59-59-from-10-01",
+  "conformance/fixtures/schedule.json#next-step-exceeds-range-end-0-59-65",
+  "conformance/fixtures/schedule.json#next-step-exceeds-subrange-41-59-24",
+]
 
 [[ability]]
 id = "field.literals"
 upstream = "Case-insensitive month (JAN-DEC) and day-of-week (MON-SUN) literals"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::next_and_previous_dates_match_php",
+  "conformance/fixtures/schedule.json#prev-jan-27-month-rollback",
+  "conformance/fixtures/schedule.json#next-dow-mon-fri-literal",
+]
 
 [[ability]]
 id = "field.dom.last_day"
 upstream = "Day-of-month L (last day of month, including leap years)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::next_and_previous_dates_match_php",
+  "conformance/fixtures/schedule.json#next-dom-last-day-leap-february",
+  "conformance/fixtures/schedule.json#next-dom-last-day-non-leap-february",
+]
 
 [[ability]]
 id = "field.dom.nearest_weekday"
 upstream = "Day-of-month <day>W (nearest Monday-Friday within the same month)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::next_and_previous_dates_match_php",
+  "conformance/fixtures/schedule.json#next-dom-nearest-weekday-1w-saturday-stays-in-month",
+  "conformance/fixtures/schedule.json#next-dom-nearest-weekday-31w-sunday-to-friday",
+]
 
 [[ability]]
 id = "field.dom.last_weekday"
 upstream = "Day-of-month LW (last weekday of month)"
-status = "planned"
+status = "diverged"
+reason = "Rust evaluates LW as the last Monday through Friday of the month, as documented upstream. PHP v3.6.1 casts L to day zero in its nearest-weekday calculation (dragonmantank/cron-expression#168)."
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::next_and_previous_dates_match_php",
+  "crates/laravel-rust-cron-core/tests/conformance.rs::last_weekday_across_month_lengths",
+  "conformance/fixtures/schedule.json#next-dom-lw-february-2026-php-oracle",
+]
 
 [[ability]]
 id = "field.dow.sunday_zero_and_seven"
 upstream = "Day-of-week Sunday as both 0 and 7 across values, lists, ranges, L, and #"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::next_and_previous_dates_match_php",
+  "crates/laravel-rust-cron-core/tests/conformance.rs::due_minute_matches_php",
+  "conformance/fixtures/schedule.json#next-dow-sunday-zero",
+  "conformance/fixtures/schedule.json#next-dow-sunday-seven",
+  "conformance/fixtures/schedule.json#next-dow-range-7-to-3",
+  "conformance/fixtures/schedule.json#is-due-dow-range-6-to-0-sunday",
+]
 
 [[ability]]
 id = "field.dow.last_weekday"
 upstream = "Day-of-week <weekday>L (last occurrence of weekday in month)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::next_and_previous_dates_match_php",
+  "conformance/fixtures/schedule.json#next-dow-last-sunday-7l",
+  "conformance/fixtures/schedule.json#next-dow-last-friday-literal-year-rollover",
+]
 
 [[ability]]
 id = "field.dow.nth_weekday"
 upstream = "Day-of-week <weekday>#<nth> (1st through 5th occurrence of weekday in month)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::next_and_previous_dates_match_php",
+  "crates/laravel-rust-cron-core/tests/conformance.rs::multiple_run_dates_match_php",
+  "conformance/fixtures/schedule.json#next-dow-nth-fifth-friday-skips-months",
+  "conformance/fixtures/schedule.json#next-dow-nth-list-first-and-third-monday",
+]
 
 [[ability]]
 id = "field.dom_and_dow_union"
 upstream = "Day-of-month and day-of-week union (OR) semantics when both are constrained"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::next_and_previous_dates_match_php",
+  "crates/laravel-rust-cron-core/tests/conformance.rs::multiple_run_dates_match_php",
+  "crates/laravel-rust-cron-core/tests/conformance.rs::union_skips_an_overlapping_date_only_once",
+  "conformance/fixtures/schedule.json#next-dom-and-dow-union-forward",
+  "conformance/fixtures/schedule.json#prev-dom-and-dow-union-backward",
+  "conformance/fixtures/schedule.json#multi-dom-and-dow-overlap-distinct-sequence",
+  "conformance/fixtures/schedule.json#next-dom-impossible-with-valid-dow",
+]
 
 [[ability]]
 id = "field.custom_factory"
 upstream = "FieldFactoryInterface / FieldInterface custom field factory injection"
-status = "planned"
+status = "diverged"
+reason = "The core uses a fixed, typed set of cron fields. PHP callers that supplied custom field factories need to apply their custom scheduling logic outside the parser."
 
 # ---------------------------------------------------------------------------
 # Schedule evaluation, timezones, and DST
@@ -138,38 +238,78 @@ status = "planned"
 [[ability]]
 id = "eval.is_due"
 upstream = "CronExpression::isDue($currentTime = 'now', $timeZone = null)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::due_minute_matches_php",
+  "conformance/fixtures/schedule.json#is-due-exact-minute-ignores-seconds",
+  "conformance/fixtures/schedule.json#is-due-step-not-due",
+]
 
 [[ability]]
 id = "eval.next_run_date"
 upstream = "CronExpression::getNextRunDate($currentTime, $nth, $allowCurrentDate, $timeZone)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::next_and_previous_dates_match_php",
+  "conformance/fixtures/schedule.json#next-strips-seconds-skips-current",
+  "conformance/fixtures/schedule.json#next-allow-current-returns-truncated-minute",
+  "conformance/fixtures/schedule.json#next-weekly-nth-skip",
+]
 
 [[ability]]
 id = "eval.previous_run_date"
 upstream = "CronExpression::getPreviousRunDate($currentTime, $nth, $allowCurrentDate, $timeZone)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::next_and_previous_dates_match_php",
+  "conformance/fixtures/schedule.json#prev-weekly-exact-boundary",
+  "conformance/fixtures/schedule.json#prev-dom-last-day-june-dec-nth-1",
+]
 
 [[ability]]
 id = "eval.multiple_run_dates"
 upstream = "CronExpression::getMultipleRunDates($total, $currentTime, $invert, $allowCurrentDate, $timeZone)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::multiple_run_dates_match_php",
+  "conformance/fixtures/schedule.json#multi-every-two-minutes-allow-current",
+  "conformance/fixtures/schedule.json#multi-every-two-minutes-reverse",
+  "conformance/fixtures/schedule.json#multi-stops-early-on-low-max-iterations",
+]
 
 [[ability]]
 id = "eval.timezones_and_dst"
 upstream = "IANA timezone evaluation across spring-forward, fall-back, midnight, half-hour, and quarter-hour transitions"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::timezone_and_dst_match_php",
+  "crates/laravel-rust-cron-core/tests/conformance.rs::timezone_names_support_offsets_and_reject_invalid_names",
+  "conformance/fixtures/dst.json#tz-uses-input-timezone-when-arg-omitted",
+  "conformance/fixtures/dst.json#dst-london-spring-forward-next-before-gap",
+  "conformance/fixtures/dst.json#dst-london-fall-back-every-other-hour-even-fwd",
+  "conformance/fixtures/dst.json#dst-lord-howe-half-hour-fall-next-0-30",
+  "conformance/fixtures/dst.json#dst-asuncion-midnight-spring-forward-hourly-fwd",
+  "conformance/fixtures/dst.json#tz-chatham-45min-offset-with-dst",
+]
 
 [[ability]]
 id = "eval.max_iteration_count"
 upstream = "CronExpression::setMaxIterationCount($max) (default 1000)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::multiple_run_dates_match_php",
+  "crates/laravel-rust-cron-core/tests/conformance.rs::next_and_previous_dates_match_php",
+  "crates/laravel-rust-cron-core/tests/conformance.rs::iteration_and_total_limits_include_the_boundary",
+  "conformance/fixtures/schedule.json#multi-stops-early-on-low-max-iterations",
+  "conformance/fixtures/schedule.json#multi-far-future-with-raised-max-iterations",
+  "conformance/fixtures/schedule.json#next-impossible-feb-31-hits-iteration-limit",
+]
 
 # ---------------------------------------------------------------------------
 # Custom alias registry
@@ -178,4 +318,11 @@ core = true
 [[ability]]
 id = "aliases.custom"
 upstream = "CronExpression::registerAlias(), unregisterAlias(), supportsAlias(), getAliases()"
-status = "planned"
+status = "covered"
+tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::aliases_match_php",
+  "crates/laravel-rust-cron-core/tests/conformance.rs::alias_limits_include_the_boundary",
+  "conformance/fixtures/aliases.json#aliases-register-parse-unregister",
+  "conformance/fixtures/aliases.json#aliases-register-duplicate-case-insensitive",
+  "conformance/fixtures/aliases.json#aliases-unregister-builtin-fails",
+]
