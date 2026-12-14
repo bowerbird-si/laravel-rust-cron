@@ -1,0 +1,13 @@
+{
+    "name": "bowerbird-si/laravel-rust-cron-conformance",
+    "description": "The PHP oracle for laravel-rust-cron's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "dragonmantank/cron-expression": "v3.6.1"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

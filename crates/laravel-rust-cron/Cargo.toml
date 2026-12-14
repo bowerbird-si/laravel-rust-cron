@@ -1,0 +1,20 @@
+[package]
+name = "laravel-rust-cron"
+description = "Rust port of dragonmantank/cron-expression: parse and validate cron expressions and compute run dates with timezones and DST. Community package, not affiliated with Laravel."
+documentation = "https://docs.rs/laravel-rust-cron"
+readme = "README.md"
+keywords = ["laravel", "cron", "cron-expression", "dragonmantank"]
+categories = ["web-programming"]
+include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
