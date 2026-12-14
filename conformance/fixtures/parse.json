@@ -1,0 +1,910 @@
+{
+    "generated_by": {
+        "format_version": 1,
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "dragonmantank/cron-expression": "v3.6.1"
+        }
+    },
+    "group": "parse",
+    "cases": [
+        {
+            "id": "parse-every-minute",
+            "fn": "parse",
+            "expression": "* * * * *",
+            "out": {
+                "ok": true,
+                "expression": "* * * * *",
+                "to_string": "* * * * *",
+                "parts": [
+                    "*",
+                    "*",
+                    "*",
+                    "*",
+                    "*"
+                ],
+                "part_lookup": [
+                    "*",
+                    "*",
+                    "*",
+                    "*",
+                    "*",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-complex-parts",
+            "fn": "parse",
+            "expression": "1 2-4 * 4,5,6 */3",
+            "out": {
+                "ok": true,
+                "expression": "1 2-4 * 4,5,6 */3",
+                "to_string": "1 2-4 * 4,5,6 */3",
+                "parts": [
+                    "1",
+                    "2-4",
+                    "*",
+                    "4,5,6",
+                    "*/3"
+                ],
+                "part_lookup": [
+                    "1",
+                    "2-4",
+                    "*",
+                    "4,5,6",
+                    "*/3",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-tabs-and-extra-spaces",
+            "fn": "parse",
+            "expression": "  *\t \t12  15\tJAN,JUL  MON-FRI  ",
+            "out": {
+                "ok": true,
+                "expression": "* 12 15 JAN,JUL MON-FRI",
+                "to_string": "* 12 15 JAN,JUL MON-FRI",
+                "parts": [
+                    "*",
+                    "12",
+                    "15",
+                    "JAN,JUL",
+                    "MON-FRI"
+                ],
+                "part_lookup": [
+                    "*",
+                    "12",
+                    "15",
+                    "JAN,JUL",
+                    "MON-FRI",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-leading-zeros",
+            "fn": "parse",
+            "expression": "00 01 05 09 00",
+            "out": {
+                "ok": true,
+                "expression": "00 01 05 09 00",
+                "to_string": "00 01 05 09 00",
+                "parts": [
+                    "00",
+                    "01",
+                    "05",
+                    "09",
+                    "00"
+                ],
+                "part_lookup": [
+                    "00",
+                    "01",
+                    "05",
+                    "09",
+                    "00",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-macro-yearly",
+            "fn": "parse",
+            "expression": "@yearly",
+            "out": {
+                "ok": true,
+                "expression": "0 0 1 1 *",
+                "to_string": "0 0 1 1 *",
+                "parts": [
+                    "0",
+                    "0",
+                    "1",
+                    "1",
+                    "*"
+                ],
+                "part_lookup": [
+                    "0",
+                    "0",
+                    "1",
+                    "1",
+                    "*",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-macro-annually",
+            "fn": "parse",
+            "expression": "@annually",
+            "out": {
+                "ok": true,
+                "expression": "0 0 1 1 *",
+                "to_string": "0 0 1 1 *",
+                "parts": [
+                    "0",
+                    "0",
+                    "1",
+                    "1",
+                    "*"
+                ],
+                "part_lookup": [
+                    "0",
+                    "0",
+                    "1",
+                    "1",
+                    "*",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-macro-monthly",
+            "fn": "parse",
+            "expression": "@monthly",
+            "out": {
+                "ok": true,
+                "expression": "0 0 1 * *",
+                "to_string": "0 0 1 * *",
+                "parts": [
+                    "0",
+                    "0",
+                    "1",
+                    "*",
+                    "*"
+                ],
+                "part_lookup": [
+                    "0",
+                    "0",
+                    "1",
+                    "*",
+                    "*",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-macro-weekly",
+            "fn": "parse",
+            "expression": "@weekly",
+            "out": {
+                "ok": true,
+                "expression": "0 0 * * 0",
+                "to_string": "0 0 * * 0",
+                "parts": [
+                    "0",
+                    "0",
+                    "*",
+                    "*",
+                    "0"
+                ],
+                "part_lookup": [
+                    "0",
+                    "0",
+                    "*",
+                    "*",
+                    "0",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-macro-daily",
+            "fn": "parse",
+            "expression": "@daily",
+            "out": {
+                "ok": true,
+                "expression": "0 0 * * *",
+                "to_string": "0 0 * * *",
+                "parts": [
+                    "0",
+                    "0",
+                    "*",
+                    "*",
+                    "*"
+                ],
+                "part_lookup": [
+                    "0",
+                    "0",
+                    "*",
+                    "*",
+                    "*",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-macro-midnight",
+            "fn": "parse",
+            "expression": "@midnight",
+            "out": {
+                "ok": true,
+                "expression": "0 0 * * *",
+                "to_string": "0 0 * * *",
+                "parts": [
+                    "0",
+                    "0",
+                    "*",
+                    "*",
+                    "*"
+                ],
+                "part_lookup": [
+                    "0",
+                    "0",
+                    "*",
+                    "*",
+                    "*",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-macro-hourly",
+            "fn": "parse",
+            "expression": "@hourly",
+            "out": {
+                "ok": true,
+                "expression": "0 * * * *",
+                "to_string": "0 * * * *",
+                "parts": [
+                    "0",
+                    "*",
+                    "*",
+                    "*",
+                    "*"
+                ],
+                "part_lookup": [
+                    "0",
+                    "*",
+                    "*",
+                    "*",
+                    "*",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-macro-mixed-case",
+            "fn": "parse",
+            "expression": "@WeEkLy",
+            "out": {
+                "ok": true,
+                "expression": "0 0 * * 0",
+                "to_string": "0 0 * * 0",
+                "parts": [
+                    "0",
+                    "0",
+                    "*",
+                    "*",
+                    "0"
+                ],
+                "part_lookup": [
+                    "0",
+                    "0",
+                    "*",
+                    "*",
+                    "0",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-question-mark-dom",
+            "fn": "parse",
+            "expression": "0 12 ? * *",
+            "out": {
+                "ok": true,
+                "expression": "0 12 ? * *",
+                "to_string": "0 12 ? * *",
+                "parts": [
+                    "0",
+                    "12",
+                    "?",
+                    "*",
+                    "*"
+                ],
+                "part_lookup": [
+                    "0",
+                    "12",
+                    "?",
+                    "*",
+                    "*",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-question-mark-dow",
+            "fn": "parse",
+            "expression": "0 12 * * ?",
+            "out": {
+                "ok": true,
+                "expression": "0 12 * * ?",
+                "to_string": "0 12 * * ?",
+                "parts": [
+                    "0",
+                    "12",
+                    "*",
+                    "*",
+                    "?"
+                ],
+                "part_lookup": [
+                    "0",
+                    "12",
+                    "*",
+                    "*",
+                    "?",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-dom-last-day",
+            "fn": "parse",
+            "expression": "0 20 L 6,12 ?",
+            "out": {
+                "ok": true,
+                "expression": "0 20 L 6,12 ?",
+                "to_string": "0 20 L 6,12 ?",
+                "parts": [
+                    "0",
+                    "20",
+                    "L",
+                    "6,12",
+                    "?"
+                ],
+                "part_lookup": [
+                    "0",
+                    "20",
+                    "L",
+                    "6,12",
+                    "?",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-dom-nearest-weekday",
+            "fn": "parse",
+            "expression": "0 9 15W * *",
+            "out": {
+                "ok": true,
+                "expression": "0 9 15W * *",
+                "to_string": "0 9 15W * *",
+                "parts": [
+                    "0",
+                    "9",
+                    "15W",
+                    "*",
+                    "*"
+                ],
+                "part_lookup": [
+                    "0",
+                    "9",
+                    "15W",
+                    "*",
+                    "*",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-dom-last-weekday",
+            "fn": "parse",
+            "expression": "0 10 LW * *",
+            "out": {
+                "ok": true,
+                "expression": "0 10 LW * *",
+                "to_string": "0 10 LW * *",
+                "parts": [
+                    "0",
+                    "10",
+                    "LW",
+                    "*",
+                    "*"
+                ],
+                "part_lookup": [
+                    "0",
+                    "10",
+                    "LW",
+                    "*",
+                    "*",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-dow-last-friday-literal",
+            "fn": "parse",
+            "expression": "0 17 * * FRIL",
+            "out": {
+                "ok": true,
+                "expression": "0 17 * * FRIL",
+                "to_string": "0 17 * * FRIL",
+                "parts": [
+                    "0",
+                    "17",
+                    "*",
+                    "*",
+                    "FRIL"
+                ],
+                "part_lookup": [
+                    "0",
+                    "17",
+                    "*",
+                    "*",
+                    "FRIL",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-dow-nth-hash-list",
+            "fn": "parse",
+            "expression": "0 9 * * MON#1,MON#3",
+            "out": {
+                "ok": true,
+                "expression": "0 9 * * MON#1,MON#3",
+                "to_string": "0 9 * * MON#1,MON#3",
+                "parts": [
+                    "0",
+                    "9",
+                    "*",
+                    "*",
+                    "MON#1,MON#3"
+                ],
+                "part_lookup": [
+                    "0",
+                    "9",
+                    "*",
+                    "*",
+                    "MON#1,MON#3",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-literals-mixed-case",
+            "fn": "parse",
+            "expression": "0 1 15 jul mon,Wed,FRi",
+            "out": {
+                "ok": true,
+                "expression": "0 1 15 jul mon,Wed,FRi",
+                "to_string": "0 1 15 jul mon,Wed,FRi",
+                "parts": [
+                    "0",
+                    "1",
+                    "15",
+                    "jul",
+                    "mon,Wed,FRi"
+                ],
+                "part_lookup": [
+                    "0",
+                    "1",
+                    "15",
+                    "jul",
+                    "mon,Wed,FRi",
+                    null
+                ]
+            }
+        },
+        {
+            "id": "parse-invalid-empty",
+            "fn": "parse",
+            "expression": "",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": " is not a valid CRON expression"
+            }
+        },
+        {
+            "id": "parse-invalid-too-few-parts",
+            "fn": "parse",
+            "expression": "* * * 1",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "* * * 1 is not a valid CRON expression"
+            }
+        },
+        {
+            "id": "parse-invalid-six-parts",
+            "fn": "parse",
+            "expression": "0 * * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "6 is not a valid position"
+            }
+        },
+        {
+            "id": "parse-invalid-seven-parts",
+            "fn": "parse",
+            "expression": "0 * * * * ? *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "6 is not a valid position"
+            }
+        },
+        {
+            "id": "parse-invalid-minute-letter",
+            "fn": "parse",
+            "expression": "A 1 2 3 4",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value A at position 0"
+            }
+        },
+        {
+            "id": "parse-invalid-minute-out-of-range",
+            "fn": "parse",
+            "expression": "60 * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value 60 at position 0"
+            }
+        },
+        {
+            "id": "parse-invalid-hour-out-of-range",
+            "fn": "parse",
+            "expression": "0 24 1 12 0",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value 24 at position 1"
+            }
+        },
+        {
+            "id": "parse-invalid-dom-zero",
+            "fn": "parse",
+            "expression": "0 0 0 * *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value 0 at position 2"
+            }
+        },
+        {
+            "id": "parse-invalid-dom-32",
+            "fn": "parse",
+            "expression": "0 0 32 * *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value 32 at position 2"
+            }
+        },
+        {
+            "id": "parse-invalid-month-zero",
+            "fn": "parse",
+            "expression": "0 0 * 0 *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value 0 at position 3"
+            }
+        },
+        {
+            "id": "parse-invalid-month-13",
+            "fn": "parse",
+            "expression": "* * * 13 *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value 13 at position 3"
+            }
+        },
+        {
+            "id": "parse-invalid-dow-8",
+            "fn": "parse",
+            "expression": "0 0 * * 8",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value 8 at position 4"
+            }
+        },
+        {
+            "id": "parse-invalid-question-minute",
+            "fn": "parse",
+            "expression": "? * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "? * * * * is not a valid CRON expression"
+            }
+        },
+        {
+            "id": "parse-invalid-question-hour",
+            "fn": "parse",
+            "expression": "* ? * * *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "* ? * * * is not a valid CRON expression"
+            }
+        },
+        {
+            "id": "parse-invalid-question-month",
+            "fn": "parse",
+            "expression": "* * * ? *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "* * * ? * is not a valid CRON expression"
+            }
+        },
+        {
+            "id": "parse-invalid-double-question-mark",
+            "fn": "parse",
+            "expression": "0 8 ? * ?",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "0 8 ? * ? is not a valid CRON expression"
+            }
+        },
+        {
+            "id": "parse-invalid-numeric-step-base-zero",
+            "fn": "parse",
+            "expression": "0/5 * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value 0/5 at position 0"
+            }
+        },
+        {
+            "id": "parse-invalid-numeric-step-base-one",
+            "fn": "parse",
+            "expression": "1/10 * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value 1/10 at position 0"
+            }
+        },
+        {
+            "id": "parse-invalid-step-zero",
+            "fn": "parse",
+            "expression": "*/0 * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value */0 at position 0"
+            }
+        },
+        {
+            "id": "parse-invalid-double-dash",
+            "fn": "parse",
+            "expression": "1-2-3 * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value 1-2-3 at position 0"
+            }
+        },
+        {
+            "id": "parse-invalid-wildcard-range",
+            "fn": "parse",
+            "expression": "*-1 * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value *-1 at position 0"
+            }
+        },
+        {
+            "id": "parse-invalid-negative-minute",
+            "fn": "parse",
+            "expression": "-1 * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value -1 at position 0"
+            }
+        },
+        {
+            "id": "parse-invalid-float-value",
+            "fn": "parse",
+            "expression": "1.5 * * * *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value 1.5 at position 0"
+            }
+        },
+        {
+            "id": "parse-invalid-trailing-dot",
+            "fn": "parse",
+            "expression": "0 0 1. * *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value 1. at position 2"
+            }
+        },
+        {
+            "id": "parse-invalid-dom-list-with-w-and-l",
+            "fn": "parse",
+            "expression": "0 0 5W,L * *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value 5W,L at position 2"
+            }
+        },
+        {
+            "id": "parse-invalid-dow-hash-nth-zero",
+            "fn": "parse",
+            "expression": "0 0 * * 5#0",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value 5#0 at position 4"
+            }
+        },
+        {
+            "id": "parse-invalid-dow-hash-nth-six",
+            "fn": "parse",
+            "expression": "0 0 * * 5#6",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value 5#6 at position 4"
+            }
+        },
+        {
+            "id": "parse-invalid-dow-trailing-comma",
+            "fn": "parse",
+            "expression": "0 0 * * mon,",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value mon, at position 4"
+            }
+        },
+        {
+            "id": "parse-invalid-dow-leading-comma",
+            "fn": "parse",
+            "expression": "0 0 * * ,1",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value ,1 at position 4"
+            }
+        },
+        {
+            "id": "parse-invalid-unknown-macro",
+            "fn": "parse",
+            "expression": "@quarterly",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "@quarterly is not a valid CRON expression"
+            }
+        },
+        {
+            "id": "is-valid-complex-list-range",
+            "fn": "is_valid",
+            "expression": "2,17,35,47 5-7,11-13 * * *",
+            "out": {
+                "valid": true
+            }
+        },
+        {
+            "id": "is-valid-sun-to-tue-range",
+            "fn": "is_valid",
+            "expression": "0 0 * * SUN-2",
+            "out": {
+                "valid": true
+            }
+        },
+        {
+            "id": "is-valid-bad-dow-suffix",
+            "fn": "is_valid",
+            "expression": "990 14 * * mon-fri0345345",
+            "out": {
+                "valid": false
+            }
+        },
+        {
+            "id": "set-expression-valid",
+            "fn": "set_expression",
+            "initial": "* * * * *",
+            "value": "15 4 * * 1-5",
+            "out": {
+                "ok": true,
+                "expression": "15 4 * * 1-5",
+                "parts": [
+                    "15",
+                    "4",
+                    "*",
+                    "*",
+                    "1-5"
+                ]
+            }
+        },
+        {
+            "id": "set-expression-invalid-keeps-previous",
+            "fn": "set_expression",
+            "initial": "15 4 * * 1-5",
+            "value": "* * * 13 *",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value 13 at position 3",
+                "expression_after": "* * * 13 *"
+            }
+        },
+        {
+            "id": "set-part-valid-hour",
+            "fn": "set_part",
+            "initial": "0 0 * * *",
+            "position": 1,
+            "value": "9-17/2",
+            "out": {
+                "ok": true,
+                "expression": "0 9-17/2 * * *",
+                "parts": [
+                    "0",
+                    "9-17/2",
+                    "*",
+                    "*",
+                    "*"
+                ]
+            }
+        },
+        {
+            "id": "set-part-invalid-value",
+            "fn": "set_part",
+            "initial": "0 0 * * *",
+            "position": 1,
+            "value": "abc",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "Invalid CRON field value abc at position 1",
+                "expression_after": "0 0 * * *"
+            }
+        },
+        {
+            "id": "set-part-invalid-position",
+            "fn": "set_part",
+            "initial": "0 0 * * *",
+            "position": 5,
+            "value": "2026",
+            "out": {
+                "ok": false,
+                "error_class": "InvalidArgumentException",
+                "error_message": "6 is not a valid position",
+                "expression_after": "0 0 * * *"
+            }
+        }
+    ]
+}

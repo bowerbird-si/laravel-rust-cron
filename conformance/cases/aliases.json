@@ -1,0 +1,64 @@
+{
+    "cases": [
+        {
+            "id": "aliases-builtin-defaults",
+            "fn": "alias_sequence",
+            "steps": [
+                {"op": "get_aliases"},
+                {"op": "supports", "alias": "@daily"},
+                {"op": "supports", "alias": "@DAILY"},
+                {"op": "supports", "alias": "@unknown"}
+            ]
+        },
+        {
+            "id": "aliases-register-parse-unregister",
+            "fn": "alias_sequence",
+            "steps": [
+                {"op": "register", "alias": "@every_five", "expression": "*/5 * * * *"},
+                {"op": "supports", "alias": "@every_five"},
+                {"op": "supports", "alias": "@EVERY_FIVE"},
+                {"op": "parse", "expression": "@Every_Five"},
+                {"op": "unregister", "alias": "@EVERY_FIVE"},
+                {"op": "unregister", "alias": "@every_five"},
+                {"op": "supports", "alias": "@every_five"},
+                {"op": "parse", "expression": "@every_five"}
+            ]
+        },
+        {
+            "id": "aliases-register-invalid-expression",
+            "fn": "alias_sequence",
+            "steps": [
+                {"op": "register", "alias": "@bad", "expression": "foobar"}
+            ]
+        },
+        {
+            "id": "aliases-register-invalid-name-missing-at",
+            "fn": "alias_sequence",
+            "steps": [
+                {"op": "register", "alias": "every", "expression": "* * * * *"}
+            ]
+        },
+        {
+            "id": "aliases-register-invalid-name-non-ascii",
+            "fn": "alias_sequence",
+            "steps": [
+                {"op": "register", "alias": "@évery", "expression": "* * * * *"}
+            ]
+        },
+        {
+            "id": "aliases-register-duplicate-case-insensitive",
+            "fn": "alias_sequence",
+            "steps": [
+                {"op": "register", "alias": "@Ev_eR_y", "expression": "* * * * *"},
+                {"op": "register", "alias": "@eV_Er_Y", "expression": "2 2 2 2 2"}
+            ]
+        },
+        {
+            "id": "aliases-unregister-builtin-fails",
+            "fn": "alias_sequence",
+            "steps": [
+                {"op": "unregister", "alias": "@daily"}
+            ]
+        }
+    ]
+}

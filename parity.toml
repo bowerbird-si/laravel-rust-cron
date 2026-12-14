@@ -5,14 +5,14 @@ schema = 1
 [upstream]
 package = "dragonmantank/cron-expression"
 version = "3.6.1"
-commit = "4189372ffeff09bf14f731f67a9de90c7b413ebe"     # the full commit SHA of that release
+commit = "4189372ffeff09bf14f731f67a9de90c7b413ebe"
 license = "MIT"
 url = "https://github.com/dragonmantank/cron-expression"
 
 [environment]
 # The normative PHP environment, pinned by digest. Fixtures generated elsewhere are not committed.
-image = "dunglas/frankenphp:1.13.1-php8.4-bookworm@sha256:433c1d21d37e256069cd65fbb475cc0d2f75240e49a20584712bbe155b033814"
-php = "8.4"
+image = "dunglas/frankenphp:1.13.1-php8.5-bookworm@sha256:0e36938ef0ec00d872c1cbadecf3fdcea15e445b9d86e0f2fc8ab07ed17686de"
+php = "8.5"
 
 [environment.packages]
 "dragonmantank/cron-expression" = "v3.6.1"
@@ -23,19 +23,159 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 183
 source = "self"
 
 [parity]
 level = "partial"
 verified = 2026-12-15
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
+# ---------------------------------------------------------------------------
+# Parsing, validation, inspection, and mutation
+# ---------------------------------------------------------------------------
+
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of dragonmantank/cron-expression"
+id = "parse.basic"
+upstream = "CronExpression::__construct($expression) / CronExpression::factory($expression)"
 status = "planned"
 core = true
+
+[[ability]]
+id = "parse.macros"
+upstream = "Built-in @-macros (@yearly, @annually, @monthly, @weekly, @daily, @midnight, @hourly)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "parse.validation"
+upstream = "CronExpression::isValidExpression($expression)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "parse.format"
+upstream = "CronExpression::getExpression($part = null), getParts(), __toString()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "parse.mutate"
+upstream = "CronExpression::setExpression($value), setPart($position, $value)"
+status = "planned"
+
+# ---------------------------------------------------------------------------
+# Cron field syntax
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "field.wildcard_and_question"
+upstream = "Wildcard (*) in all 5 fields and (?) in day-of-month or day-of-week (not both)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "field.lists_ranges_steps"
+upstream = "Comma lists, ranges, stepped ranges, and large-step wrap-around"
+status = "planned"
+core = true
+
+[[ability]]
+id = "field.literals"
+upstream = "Case-insensitive month (JAN-DEC) and day-of-week (MON-SUN) literals"
+status = "planned"
+core = true
+
+[[ability]]
+id = "field.dom.last_day"
+upstream = "Day-of-month L (last day of month, including leap years)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "field.dom.nearest_weekday"
+upstream = "Day-of-month <day>W (nearest Monday-Friday within the same month)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "field.dom.last_weekday"
+upstream = "Day-of-month LW (last weekday of month)"
+status = "planned"
+
+[[ability]]
+id = "field.dow.sunday_zero_and_seven"
+upstream = "Day-of-week Sunday as both 0 and 7 across values, lists, ranges, L, and #"
+status = "planned"
+core = true
+
+[[ability]]
+id = "field.dow.last_weekday"
+upstream = "Day-of-week <weekday>L (last occurrence of weekday in month)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "field.dow.nth_weekday"
+upstream = "Day-of-week <weekday>#<nth> (1st through 5th occurrence of weekday in month)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "field.dom_and_dow_union"
+upstream = "Day-of-month and day-of-week union (OR) semantics when both are constrained"
+status = "planned"
+core = true
+
+[[ability]]
+id = "field.custom_factory"
+upstream = "FieldFactoryInterface / FieldInterface custom field factory injection"
+status = "planned"
+
+# ---------------------------------------------------------------------------
+# Schedule evaluation, timezones, and DST
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "eval.is_due"
+upstream = "CronExpression::isDue($currentTime = 'now', $timeZone = null)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "eval.next_run_date"
+upstream = "CronExpression::getNextRunDate($currentTime, $nth, $allowCurrentDate, $timeZone)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "eval.previous_run_date"
+upstream = "CronExpression::getPreviousRunDate($currentTime, $nth, $allowCurrentDate, $timeZone)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "eval.multiple_run_dates"
+upstream = "CronExpression::getMultipleRunDates($total, $currentTime, $invert, $allowCurrentDate, $timeZone)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "eval.timezones_and_dst"
+upstream = "IANA timezone evaluation across spring-forward, fall-back, midnight, half-hour, and quarter-hour transitions"
+status = "planned"
+core = true
+
+[[ability]]
+id = "eval.max_iteration_count"
+upstream = "CronExpression::setMaxIterationCount($max) (default 1000)"
+status = "planned"
+core = true
+
+# ---------------------------------------------------------------------------
+# Custom alias registry
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "aliases.custom"
+upstream = "CronExpression::registerAlias(), unregisterAlias(), supportsAlias(), getAliases()"
+status = "planned"

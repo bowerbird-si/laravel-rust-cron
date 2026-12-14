@@ -1,0 +1,15 @@
+{
+    "format_version": 1,
+    "generator": "conformance/php/generate.php",
+    "php": "8.5.12",
+    "packages": {
+        "dragonmantank/cron-expression": "v3.6.1"
+    },
+    "files": {
+        "aliases.json": 7,
+        "dst.json": 58,
+        "parse.json": 58,
+        "schedule.json": 60
+    },
+    "total_cases": 183
+}

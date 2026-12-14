@@ -1,0 +1,302 @@
+{
+    "cases": [
+        {
+            "id": "parse-every-minute",
+            "fn": "parse",
+            "expression": "* * * * *"
+        },
+        {
+            "id": "parse-complex-parts",
+            "fn": "parse",
+            "expression": "1 2-4 * 4,5,6 */3"
+        },
+        {
+            "id": "parse-tabs-and-extra-spaces",
+            "fn": "parse",
+            "expression": "  *\t \t12  15\tJAN,JUL  MON-FRI  "
+        },
+        {
+            "id": "parse-leading-zeros",
+            "fn": "parse",
+            "expression": "00 01 05 09 00"
+        },
+        {
+            "id": "parse-macro-yearly",
+            "fn": "parse",
+            "expression": "@yearly"
+        },
+        {
+            "id": "parse-macro-annually",
+            "fn": "parse",
+            "expression": "@annually"
+        },
+        {
+            "id": "parse-macro-monthly",
+            "fn": "parse",
+            "expression": "@monthly"
+        },
+        {
+            "id": "parse-macro-weekly",
+            "fn": "parse",
+            "expression": "@weekly"
+        },
+        {
+            "id": "parse-macro-daily",
+            "fn": "parse",
+            "expression": "@daily"
+        },
+        {
+            "id": "parse-macro-midnight",
+            "fn": "parse",
+            "expression": "@midnight"
+        },
+        {
+            "id": "parse-macro-hourly",
+            "fn": "parse",
+            "expression": "@hourly"
+        },
+        {
+            "id": "parse-macro-mixed-case",
+            "fn": "parse",
+            "expression": "@WeEkLy"
+        },
+        {
+            "id": "parse-question-mark-dom",
+            "fn": "parse",
+            "expression": "0 12 ? * *"
+        },
+        {
+            "id": "parse-question-mark-dow",
+            "fn": "parse",
+            "expression": "0 12 * * ?"
+        },
+        {
+            "id": "parse-dom-last-day",
+            "fn": "parse",
+            "expression": "0 20 L 6,12 ?"
+        },
+        {
+            "id": "parse-dom-nearest-weekday",
+            "fn": "parse",
+            "expression": "0 9 15W * *"
+        },
+        {
+            "id": "parse-dom-last-weekday",
+            "fn": "parse",
+            "expression": "0 10 LW * *"
+        },
+        {
+            "id": "parse-dow-last-friday-literal",
+            "fn": "parse",
+            "expression": "0 17 * * FRIL"
+        },
+        {
+            "id": "parse-dow-nth-hash-list",
+            "fn": "parse",
+            "expression": "0 9 * * MON#1,MON#3"
+        },
+        {
+            "id": "parse-literals-mixed-case",
+            "fn": "parse",
+            "expression": "0 1 15 jul mon,Wed,FRi"
+        },
+        {
+            "id": "parse-invalid-empty",
+            "fn": "parse",
+            "expression": ""
+        },
+        {
+            "id": "parse-invalid-too-few-parts",
+            "fn": "parse",
+            "expression": "* * * 1"
+        },
+        {
+            "id": "parse-invalid-six-parts",
+            "fn": "parse",
+            "expression": "0 * * * * *"
+        },
+        {
+            "id": "parse-invalid-seven-parts",
+            "fn": "parse",
+            "expression": "0 * * * * ? *"
+        },
+        {
+            "id": "parse-invalid-minute-letter",
+            "fn": "parse",
+            "expression": "A 1 2 3 4"
+        },
+        {
+            "id": "parse-invalid-minute-out-of-range",
+            "fn": "parse",
+            "expression": "60 * * * *"
+        },
+        {
+            "id": "parse-invalid-hour-out-of-range",
+            "fn": "parse",
+            "expression": "0 24 1 12 0"
+        },
+        {
+            "id": "parse-invalid-dom-zero",
+            "fn": "parse",
+            "expression": "0 0 0 * *"
+        },
+        {
+            "id": "parse-invalid-dom-32",
+            "fn": "parse",
+            "expression": "0 0 32 * *"
+        },
+        {
+            "id": "parse-invalid-month-zero",
+            "fn": "parse",
+            "expression": "0 0 * 0 *"
+        },
+        {
+            "id": "parse-invalid-month-13",
+            "fn": "parse",
+            "expression": "* * * 13 *"
+        },
+        {
+            "id": "parse-invalid-dow-8",
+            "fn": "parse",
+            "expression": "0 0 * * 8"
+        },
+        {
+            "id": "parse-invalid-question-minute",
+            "fn": "parse",
+            "expression": "? * * * *"
+        },
+        {
+            "id": "parse-invalid-question-hour",
+            "fn": "parse",
+            "expression": "* ? * * *"
+        },
+        {
+            "id": "parse-invalid-question-month",
+            "fn": "parse",
+            "expression": "* * * ? *"
+        },
+        {
+            "id": "parse-invalid-double-question-mark",
+            "fn": "parse",
+            "expression": "0 8 ? * ?"
+        },
+        {
+            "id": "parse-invalid-numeric-step-base-zero",
+            "fn": "parse",
+            "expression": "0/5 * * * *"
+        },
+        {
+            "id": "parse-invalid-numeric-step-base-one",
+            "fn": "parse",
+            "expression": "1/10 * * * *"
+        },
+        {
+            "id": "parse-invalid-step-zero",
+            "fn": "parse",
+            "expression": "*/0 * * * *"
+        },
+        {
+            "id": "parse-invalid-double-dash",
+            "fn": "parse",
+            "expression": "1-2-3 * * * *"
+        },
+        {
+            "id": "parse-invalid-wildcard-range",
+            "fn": "parse",
+            "expression": "*-1 * * * *"
+        },
+        {
+            "id": "parse-invalid-negative-minute",
+            "fn": "parse",
+            "expression": "-1 * * * *"
+        },
+        {
+            "id": "parse-invalid-float-value",
+            "fn": "parse",
+            "expression": "1.5 * * * *"
+        },
+        {
+            "id": "parse-invalid-trailing-dot",
+            "fn": "parse",
+            "expression": "0 0 1. * *"
+        },
+        {
+            "id": "parse-invalid-dom-list-with-w-and-l",
+            "fn": "parse",
+            "expression": "0 0 5W,L * *"
+        },
+        {
+            "id": "parse-invalid-dow-hash-nth-zero",
+            "fn": "parse",
+            "expression": "0 0 * * 5#0"
+        },
+        {
+            "id": "parse-invalid-dow-hash-nth-six",
+            "fn": "parse",
+            "expression": "0 0 * * 5#6"
+        },
+        {
+            "id": "parse-invalid-dow-trailing-comma",
+            "fn": "parse",
+            "expression": "0 0 * * mon,"
+        },
+        {
+            "id": "parse-invalid-dow-leading-comma",
+            "fn": "parse",
+            "expression": "0 0 * * ,1"
+        },
+        {
+            "id": "parse-invalid-unknown-macro",
+            "fn": "parse",
+            "expression": "@quarterly"
+        },
+        {
+            "id": "is-valid-complex-list-range",
+            "fn": "is_valid",
+            "expression": "2,17,35,47 5-7,11-13 * * *"
+        },
+        {
+            "id": "is-valid-sun-to-tue-range",
+            "fn": "is_valid",
+            "expression": "0 0 * * SUN-2"
+        },
+        {
+            "id": "is-valid-bad-dow-suffix",
+            "fn": "is_valid",
+            "expression": "990 14 * * mon-fri0345345"
+        },
+        {
+            "id": "set-expression-valid",
+            "fn": "set_expression",
+            "initial": "* * * * *",
+            "value": "15 4 * * 1-5"
+        },
+        {
+            "id": "set-expression-invalid-keeps-previous",
+            "fn": "set_expression",
+            "initial": "15 4 * * 1-5",
+            "value": "* * * 13 *"
+        },
+        {
+            "id": "set-part-valid-hour",
+            "fn": "set_part",
+            "initial": "0 0 * * *",
+            "position": 1,
+            "value": "9-17/2"
+        },
+        {
+            "id": "set-part-invalid-value",
+            "fn": "set_part",
+            "initial": "0 0 * * *",
+            "position": 1,
+            "value": "abc"
+        },
+        {
+            "id": "set-part-invalid-position",
+            "fn": "set_part",
+            "initial": "0 0 * * *",
+            "position": 5,
+            "value": "2026"
+        }
+    ]
+}

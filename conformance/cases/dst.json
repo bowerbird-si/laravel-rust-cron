@@ -1,0 +1,577 @@
+{
+    "cases": [
+        {
+            "id": "tz-is-due-utc-match",
+            "fn": "is_due",
+            "expression": "0 15 * * 3",
+            "current_time": "2014-01-01T15:00:00+00:00",
+            "input_timezone": "UTC",
+            "timezone": "UTC"
+        },
+        {
+            "id": "tz-is-due-utc-instant-in-amsterdam-miss",
+            "fn": "is_due",
+            "expression": "0 15 * * 3",
+            "current_time": "2014-01-01T15:00:00+00:00",
+            "input_timezone": "UTC",
+            "timezone": "Europe/Amsterdam"
+        },
+        {
+            "id": "tz-is-due-utc-instant-in-tokyo-match",
+            "fn": "is_due",
+            "expression": "0 0 * * 4",
+            "current_time": "2014-01-01T15:00:00+00:00",
+            "input_timezone": "UTC",
+            "timezone": "Asia/Tokyo"
+        },
+        {
+            "id": "tz-prev-london-instant-evaluated-in-new-york",
+            "fn": "previous_run_date",
+            "expression": "0 7 * * *",
+            "current_time": "2017-10-17T10:00:00+01:00",
+            "input_timezone": "Europe/London",
+            "allow_current": true,
+            "timezone": "America/New_York"
+        },
+        {
+            "id": "tz-uses-input-timezone-when-arg-omitted",
+            "fn": "next_run_date",
+            "expression": "15 2 * * 0",
+            "current_time": "2021-03-08T08:15:00-06:00",
+            "input_timezone": "America/Winnipeg",
+            "allow_current": false
+        },
+        {
+            "id": "dst-london-spring-forward-next-before-gap",
+            "fn": "next_run_date",
+            "expression": "0 1 * * 0",
+            "current_time": "2021-03-28T00:00:00+00:00",
+            "input_timezone": "Europe/London",
+            "allow_current": false,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-spring-forward-next-at-shifted-hour-allow-current",
+            "fn": "next_run_date",
+            "expression": "0 1 * * 0",
+            "current_time": "2021-03-28T02:00:00+01:00",
+            "input_timezone": "Europe/London",
+            "allow_current": true,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-spring-forward-next-at-shifted-hour-disallow-current",
+            "fn": "next_run_date",
+            "expression": "0 1 * * 0",
+            "current_time": "2021-03-28T02:00:00+01:00",
+            "input_timezone": "Europe/London",
+            "allow_current": false,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-spring-forward-prev-same-day-afternoon",
+            "fn": "previous_run_date",
+            "expression": "0 1 * * 0",
+            "current_time": "2021-03-28T14:55:03+01:00",
+            "input_timezone": "Europe/London",
+            "allow_current": false,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-spring-forward-prev-nth-3",
+            "fn": "previous_run_date",
+            "expression": "0 1 * * 0",
+            "current_time": "2021-04-21T00:00:00+01:00",
+            "input_timezone": "Europe/London",
+            "nth": 3,
+            "allow_current": true,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-spring-forward-prev-at-shifted-hour",
+            "fn": "previous_run_date",
+            "expression": "0 1 * * 0",
+            "current_time": "2021-03-28T02:00:00+01:00",
+            "input_timezone": "Europe/London",
+            "allow_current": false,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-spring-forward-multi-fwd",
+            "fn": "multiple_run_dates",
+            "expression": "0 1 * * 0",
+            "current_time": "2021-03-13T00:00:00+00:00",
+            "input_timezone": "Europe/London",
+            "total": 5,
+            "invert": false,
+            "allow_current": true,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-spring-forward-multi-rev",
+            "fn": "multiple_run_dates",
+            "expression": "0 1 * * 0",
+            "current_time": "2021-04-12T00:00:00+01:00",
+            "input_timezone": "Europe/London",
+            "total": 5,
+            "invert": true,
+            "allow_current": true,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-spring-forward-every-other-hour-even-fwd",
+            "fn": "multiple_run_dates",
+            "expression": "0 */2 * * *",
+            "current_time": "2021-03-27T22:00:00+00:00",
+            "input_timezone": "Europe/London",
+            "total": 5,
+            "invert": false,
+            "allow_current": true,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-spring-forward-every-other-hour-even-rev",
+            "fn": "multiple_run_dates",
+            "expression": "0 */2 * * *",
+            "current_time": "2021-03-28T06:00:00+01:00",
+            "input_timezone": "Europe/London",
+            "total": 5,
+            "invert": true,
+            "allow_current": true,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-spring-forward-every-other-hour-odd-fwd",
+            "fn": "multiple_run_dates",
+            "expression": "0 1-23/2 * * *",
+            "current_time": "2021-03-27T23:00:00+00:00",
+            "input_timezone": "Europe/London",
+            "total": 5,
+            "invert": false,
+            "allow_current": true,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-spring-forward-every-other-hour-odd-rev",
+            "fn": "multiple_run_dates",
+            "expression": "0 1-23/2 * * *",
+            "current_time": "2021-03-28T07:00:00+01:00",
+            "input_timezone": "Europe/London",
+            "total": 5,
+            "invert": true,
+            "allow_current": true,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-spring-forward-every-minute-across-gap",
+            "fn": "multiple_run_dates",
+            "expression": "* * * * *",
+            "current_time": "2021-03-28T00:58:00+00:00",
+            "input_timezone": "Europe/London",
+            "total": 4,
+            "invert": false,
+            "allow_current": true,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-fall-back-next-before-ambiguous-hour",
+            "fn": "next_run_date",
+            "expression": "0 1 * * 0",
+            "current_time": "2020-10-25T00:00:00+01:00",
+            "input_timezone": "Europe/London",
+            "allow_current": false,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-fall-back-next-from-first-0100-disallow",
+            "fn": "next_run_date",
+            "expression": "0 1 * * 0",
+            "current_time": "2020-10-25T01:00:00+01:00",
+            "input_timezone": "Europe/London",
+            "allow_current": false,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-fall-back-next-from-first-0105",
+            "fn": "next_run_date",
+            "expression": "0 1 * * 0",
+            "current_time": "2020-10-25T01:05:00+01:00",
+            "input_timezone": "Europe/London",
+            "allow_current": false,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-fall-back-next-from-second-0100-disallow",
+            "fn": "next_run_date",
+            "expression": "0 1 * * 0",
+            "current_time": "2020-10-25T01:00:00+00:00",
+            "input_timezone": "Europe/London",
+            "allow_current": false,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-fall-back-prev-from-second-0100-disallow",
+            "fn": "previous_run_date",
+            "expression": "0 1 * * 0",
+            "current_time": "2020-10-25T01:00:00+00:00",
+            "input_timezone": "Europe/London",
+            "allow_current": false,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-fall-back-is-due-first-0100",
+            "fn": "is_due",
+            "expression": "0 1 * * 0",
+            "current_time": "2020-10-25T01:00:30+01:00",
+            "input_timezone": "Europe/London",
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-fall-back-is-due-second-0100",
+            "fn": "is_due",
+            "expression": "0 1 * * 0",
+            "current_time": "2020-10-25T01:00:30+00:00",
+            "input_timezone": "Europe/London",
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-fall-back-every-other-hour-even-fwd",
+            "fn": "multiple_run_dates",
+            "expression": "0 */2 * * *",
+            "current_time": "2020-10-24T22:00:00+01:00",
+            "input_timezone": "Europe/London",
+            "total": 5,
+            "invert": false,
+            "allow_current": true,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-fall-back-every-other-hour-even-rev",
+            "fn": "multiple_run_dates",
+            "expression": "0 */2 * * *",
+            "current_time": "2020-10-25T04:00:00+00:00",
+            "input_timezone": "Europe/London",
+            "total": 5,
+            "invert": true,
+            "allow_current": true,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-fall-back-every-other-hour-odd-fwd",
+            "fn": "multiple_run_dates",
+            "expression": "0 1-23/2 * * *",
+            "current_time": "2020-10-24T23:00:00+01:00",
+            "input_timezone": "Europe/London",
+            "total": 5,
+            "invert": false,
+            "allow_current": true,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-london-fall-back-every-other-hour-odd-rev",
+            "fn": "multiple_run_dates",
+            "expression": "0 1-23/2 * * *",
+            "current_time": "2020-10-25T07:00:00+00:00",
+            "input_timezone": "Europe/London",
+            "total": 5,
+            "invert": true,
+            "allow_current": true,
+            "timezone": "Europe/London"
+        },
+        {
+            "id": "dst-berlin-fall-back-monthly-first-day",
+            "fn": "next_run_date",
+            "expression": "0 0 1 * *",
+            "current_time": "2022-10-30T00:00:00+02:00",
+            "input_timezone": "Europe/Berlin",
+            "allow_current": false,
+            "timezone": "Europe/Berlin"
+        },
+        {
+            "id": "dst-berlin-fall-back-weekday-next",
+            "fn": "next_run_date",
+            "expression": "* * * * 2",
+            "current_time": "2020-10-23T15:31:45+02:00",
+            "input_timezone": "Europe/Berlin",
+            "allow_current": false,
+            "timezone": "Europe/Berlin"
+        },
+        {
+            "id": "dst-berlin-fall-back-weekday-prev",
+            "fn": "previous_run_date",
+            "expression": "* * * * 2",
+            "current_time": "2020-10-23T15:31:45+02:00",
+            "input_timezone": "Europe/Berlin",
+            "allow_current": false,
+            "timezone": "Europe/Berlin"
+        },
+        {
+            "id": "dst-new-york-spring-forward-fixed-hour-fwd",
+            "fn": "multiple_run_dates",
+            "expression": "30 07 * * *",
+            "current_time": "2023-03-10T08:00:00-05:00",
+            "input_timezone": "America/New_York",
+            "total": 3,
+            "invert": false,
+            "allow_current": true,
+            "timezone": "America/New_York"
+        },
+        {
+            "id": "dst-new-york-spring-forward-fixed-hour-rev",
+            "fn": "multiple_run_dates",
+            "expression": "30 07 * * *",
+            "current_time": "2023-03-13T08:00:00-04:00",
+            "input_timezone": "America/New_York",
+            "total": 3,
+            "invert": true,
+            "allow_current": true,
+            "timezone": "America/New_York"
+        },
+        {
+            "id": "dst-chicago-spring-forward-fixed-hour-10-fwd",
+            "fn": "multiple_run_dates",
+            "expression": "0 10 * * *",
+            "current_time": "2025-03-08T09:00:00-06:00",
+            "input_timezone": "America/Chicago",
+            "total": 3,
+            "invert": false,
+            "allow_current": true,
+            "timezone": "America/Chicago"
+        },
+        {
+            "id": "dst-chicago-fall-back-fixed-hour-10-fwd",
+            "fn": "multiple_run_dates",
+            "expression": "0 10 * * *",
+            "current_time": "2025-11-01T09:00:00-05:00",
+            "input_timezone": "America/Chicago",
+            "total": 3,
+            "invert": false,
+            "allow_current": true,
+            "timezone": "America/Chicago"
+        },
+        {
+            "id": "dst-chicago-spring-forward-every-hour-fwd",
+            "fn": "multiple_run_dates",
+            "expression": "30 */1 * * *",
+            "current_time": "2025-03-09T00:00:00-06:00",
+            "input_timezone": "America/Chicago",
+            "total": 4,
+            "invert": false,
+            "allow_current": true,
+            "timezone": "America/Chicago"
+        },
+        {
+            "id": "dst-chicago-spring-forward-every-hour-rev",
+            "fn": "multiple_run_dates",
+            "expression": "30 */1 * * *",
+            "current_time": "2025-03-09T05:00:00-05:00",
+            "input_timezone": "America/Chicago",
+            "total": 4,
+            "invert": true,
+            "allow_current": true,
+            "timezone": "America/Chicago"
+        },
+        {
+            "id": "dst-chicago-fall-back-every-hour-fwd",
+            "fn": "multiple_run_dates",
+            "expression": "30 */1 * * *",
+            "current_time": "2025-11-02T00:00:00-05:00",
+            "input_timezone": "America/Chicago",
+            "total": 4,
+            "invert": false,
+            "allow_current": true,
+            "timezone": "America/Chicago"
+        },
+        {
+            "id": "dst-chicago-fall-back-every-hour-rev",
+            "fn": "multiple_run_dates",
+            "expression": "30 */1 * * *",
+            "current_time": "2025-11-02T03:00:00-06:00",
+            "input_timezone": "America/Chicago",
+            "total": 4,
+            "invert": true,
+            "allow_current": true,
+            "timezone": "America/Chicago"
+        },
+        {
+            "id": "dst-chicago-spring-forward-inside-skipped-hour-fwd",
+            "fn": "multiple_run_dates",
+            "expression": "30 2 * * *",
+            "current_time": "2025-03-08T01:30:00-06:00",
+            "input_timezone": "America/Chicago",
+            "total": 3,
+            "invert": false,
+            "allow_current": true,
+            "timezone": "America/Chicago"
+        },
+        {
+            "id": "dst-chicago-spring-forward-inside-skipped-hour-rev",
+            "fn": "multiple_run_dates",
+            "expression": "30 2 * * *",
+            "current_time": "2025-03-10T11:00:00-05:00",
+            "input_timezone": "America/Chicago",
+            "total": 3,
+            "invert": true,
+            "allow_current": true,
+            "timezone": "America/Chicago"
+        },
+        {
+            "id": "dst-asuncion-midnight-fall-back-hourly-fwd",
+            "fn": "multiple_run_dates",
+            "expression": "@hourly",
+            "current_time": "2021-03-27T22:00:00-03:00",
+            "input_timezone": "America/Asuncion",
+            "total": 5,
+            "invert": false,
+            "allow_current": true,
+            "timezone": "America/Asuncion"
+        },
+        {
+            "id": "dst-asuncion-midnight-fall-back-hourly-rev",
+            "fn": "multiple_run_dates",
+            "expression": "@hourly",
+            "current_time": "2021-03-28T01:00:00-04:00",
+            "input_timezone": "America/Asuncion",
+            "total": 5,
+            "invert": true,
+            "allow_current": true,
+            "timezone": "America/Asuncion"
+        },
+        {
+            "id": "dst-asuncion-midnight-spring-forward-hourly-fwd",
+            "fn": "multiple_run_dates",
+            "expression": "@hourly",
+            "current_time": "2020-10-03T22:00:00-04:00",
+            "input_timezone": "America/Asuncion",
+            "total": 5,
+            "invert": false,
+            "allow_current": true,
+            "timezone": "America/Asuncion"
+        },
+        {
+            "id": "dst-asuncion-midnight-spring-forward-hourly-rev",
+            "fn": "multiple_run_dates",
+            "expression": "@hourly",
+            "current_time": "2020-10-04T03:00:00-03:00",
+            "input_timezone": "America/Asuncion",
+            "total": 5,
+            "invert": true,
+            "allow_current": true,
+            "timezone": "America/Asuncion"
+        },
+        {
+            "id": "dst-lord-howe-half-hour-spring-prev-before-gap",
+            "fn": "previous_run_date",
+            "expression": "30 2 * * *",
+            "current_time": "2026-10-04T01:59:00+10:30",
+            "input_timezone": "Australia/Lord_Howe",
+            "allow_current": true,
+            "timezone": "Australia/Lord_Howe"
+        },
+        {
+            "id": "dst-lord-howe-half-hour-spring-prev-after-gap",
+            "fn": "previous_run_date",
+            "expression": "30 2 * * *",
+            "current_time": "2026-10-04T03:00:00+11:00",
+            "input_timezone": "Australia/Lord_Howe",
+            "allow_current": true,
+            "timezone": "Australia/Lord_Howe"
+        },
+        {
+            "id": "dst-lord-howe-half-hour-spring-prev-skipped-0200",
+            "fn": "previous_run_date",
+            "expression": "0 2 * * *",
+            "current_time": "2026-10-04T03:00:00+11:00",
+            "input_timezone": "Australia/Lord_Howe",
+            "allow_current": true,
+            "timezone": "Australia/Lord_Howe"
+        },
+        {
+            "id": "dst-lord-howe-half-hour-spring-next-hourly",
+            "fn": "next_run_date",
+            "expression": "0 * * * *",
+            "current_time": "2026-10-04T01:04:00+10:30",
+            "input_timezone": "Australia/Lord_Howe",
+            "allow_current": false,
+            "timezone": "Australia/Lord_Howe"
+        },
+        {
+            "id": "dst-lord-howe-half-hour-spring-next-0-30",
+            "fn": "next_run_date",
+            "expression": "0,30 1,2 * * *",
+            "current_time": "2026-10-04T01:32:00+10:30",
+            "input_timezone": "Australia/Lord_Howe",
+            "allow_current": false,
+            "timezone": "Australia/Lord_Howe"
+        },
+        {
+            "id": "dst-lord-howe-half-hour-fall-next-hourly",
+            "fn": "next_run_date",
+            "expression": "0 * * * *",
+            "current_time": "2026-04-05T01:06:00+11:00",
+            "input_timezone": "Australia/Lord_Howe",
+            "allow_current": false,
+            "timezone": "Australia/Lord_Howe"
+        },
+        {
+            "id": "dst-lord-howe-half-hour-fall-next-0-30",
+            "fn": "next_run_date",
+            "expression": "0,30 1,2 * * *",
+            "current_time": "2026-04-05T01:34:00+11:00",
+            "input_timezone": "Australia/Lord_Howe",
+            "allow_current": false,
+            "timezone": "Australia/Lord_Howe"
+        },
+        {
+            "id": "tz-st-johns-half-hour-offset-spring-forward",
+            "fn": "multiple_run_dates",
+            "expression": "0 * * * *",
+            "current_time": "2025-03-09T01:00:00-03:30",
+            "input_timezone": "America/St_Johns",
+            "total": 4,
+            "invert": false,
+            "allow_current": true,
+            "timezone": "America/St_Johns"
+        },
+        {
+            "id": "tz-kathmandu-quarter-hour-offset",
+            "fn": "multiple_run_dates",
+            "expression": "15,45 11,12 * * *",
+            "current_time": "2026-06-15T11:00:00+05:45",
+            "input_timezone": "Asia/Kathmandu",
+            "total": 4,
+            "invert": false,
+            "allow_current": true,
+            "timezone": "Asia/Kathmandu"
+        },
+        {
+            "id": "tz-chatham-45min-offset-with-dst",
+            "fn": "multiple_run_dates",
+            "expression": "0 2,3,4 * * *",
+            "current_time": "2025-09-28T01:00:00+12:45",
+            "input_timezone": "Pacific/Chatham",
+            "total": 4,
+            "invert": false,
+            "allow_current": true,
+            "timezone": "Pacific/Chatham"
+        },
+        {
+            "id": "tz-kiritimati-plus-14-date-line",
+            "fn": "next_run_date",
+            "expression": "0 0 1 1 *",
+            "current_time": "2025-12-31T09:30:00+00:00",
+            "input_timezone": "UTC",
+            "allow_current": false,
+            "timezone": "Pacific/Kiritimati"
+        },
+        {
+            "id": "tz-niue-minus-11-date-line",
+            "fn": "previous_run_date",
+            "expression": "30 23 * * *",
+            "current_time": "2026-01-01T10:00:00+00:00",
+            "input_timezone": "UTC",
+            "allow_current": false,
+            "timezone": "Pacific/Niue"
+        }
+    ]
+}

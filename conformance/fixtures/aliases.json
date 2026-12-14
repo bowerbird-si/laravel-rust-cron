@@ -1,0 +1,255 @@
+{
+    "generated_by": {
+        "format_version": 1,
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "dragonmantank/cron-expression": "v3.6.1"
+        }
+    },
+    "group": "aliases",
+    "cases": [
+        {
+            "id": "aliases-builtin-defaults",
+            "fn": "alias_sequence",
+            "steps": [
+                {
+                    "op": "get_aliases"
+                },
+                {
+                    "op": "supports",
+                    "alias": "@daily"
+                },
+                {
+                    "op": "supports",
+                    "alias": "@DAILY"
+                },
+                {
+                    "op": "supports",
+                    "alias": "@unknown"
+                }
+            ],
+            "out": {
+                "steps": [
+                    {
+                        "op": "get_aliases",
+                        "aliases": {
+                            "@annually": "0 0 1 1 *",
+                            "@daily": "0 0 * * *",
+                            "@hourly": "0 * * * *",
+                            "@midnight": "0 0 * * *",
+                            "@monthly": "0 0 1 * *",
+                            "@weekly": "0 0 * * 0",
+                            "@yearly": "0 0 1 1 *"
+                        }
+                    },
+                    {
+                        "op": "supports",
+                        "supported": true
+                    },
+                    {
+                        "op": "supports",
+                        "supported": true
+                    },
+                    {
+                        "op": "supports",
+                        "supported": false
+                    }
+                ]
+            }
+        },
+        {
+            "id": "aliases-register-parse-unregister",
+            "fn": "alias_sequence",
+            "steps": [
+                {
+                    "op": "register",
+                    "alias": "@every_five",
+                    "expression": "*/5 * * * *"
+                },
+                {
+                    "op": "supports",
+                    "alias": "@every_five"
+                },
+                {
+                    "op": "supports",
+                    "alias": "@EVERY_FIVE"
+                },
+                {
+                    "op": "parse",
+                    "expression": "@Every_Five"
+                },
+                {
+                    "op": "unregister",
+                    "alias": "@EVERY_FIVE"
+                },
+                {
+                    "op": "unregister",
+                    "alias": "@every_five"
+                },
+                {
+                    "op": "supports",
+                    "alias": "@every_five"
+                },
+                {
+                    "op": "parse",
+                    "expression": "@every_five"
+                }
+            ],
+            "out": {
+                "steps": [
+                    {
+                        "op": "register",
+                        "ok": true
+                    },
+                    {
+                        "op": "supports",
+                        "supported": true
+                    },
+                    {
+                        "op": "supports",
+                        "supported": true
+                    },
+                    {
+                        "op": "parse",
+                        "ok": true,
+                        "expression": "*/5 * * * *"
+                    },
+                    {
+                        "op": "unregister",
+                        "ok": true,
+                        "removed": true
+                    },
+                    {
+                        "op": "unregister",
+                        "ok": true,
+                        "removed": false
+                    },
+                    {
+                        "op": "supports",
+                        "supported": false
+                    },
+                    {
+                        "op": "parse",
+                        "ok": false,
+                        "error_class": "InvalidArgumentException",
+                        "error_message": "@every_five is not a valid CRON expression"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "aliases-register-invalid-expression",
+            "fn": "alias_sequence",
+            "steps": [
+                {
+                    "op": "register",
+                    "alias": "@bad",
+                    "expression": "foobar"
+                }
+            ],
+            "out": {
+                "steps": [
+                    {
+                        "op": "register",
+                        "ok": false,
+                        "error_class": "LogicException",
+                        "error_message": "The expression `foobar` is invalid"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "aliases-register-invalid-name-missing-at",
+            "fn": "alias_sequence",
+            "steps": [
+                {
+                    "op": "register",
+                    "alias": "every",
+                    "expression": "* * * * *"
+                }
+            ],
+            "out": {
+                "steps": [
+                    {
+                        "op": "register",
+                        "ok": false,
+                        "error_class": "LogicException",
+                        "error_message": "The alias `every` is invalid. It must start with an `@` character and contain alphanumeric (letters, numbers, regardless of case) plus underscore (_)."
+                    }
+                ]
+            }
+        },
+        {
+            "id": "aliases-register-invalid-name-non-ascii",
+            "fn": "alias_sequence",
+            "steps": [
+                {
+                    "op": "register",
+                    "alias": "@évery",
+                    "expression": "* * * * *"
+                }
+            ],
+            "out": {
+                "steps": [
+                    {
+                        "op": "register",
+                        "ok": false,
+                        "error_class": "LogicException",
+                        "error_message": "The alias `@évery` is invalid. It must start with an `@` character and contain alphanumeric (letters, numbers, regardless of case) plus underscore (_)."
+                    }
+                ]
+            }
+        },
+        {
+            "id": "aliases-register-duplicate-case-insensitive",
+            "fn": "alias_sequence",
+            "steps": [
+                {
+                    "op": "register",
+                    "alias": "@Ev_eR_y",
+                    "expression": "* * * * *"
+                },
+                {
+                    "op": "register",
+                    "alias": "@eV_Er_Y",
+                    "expression": "2 2 2 2 2"
+                }
+            ],
+            "out": {
+                "steps": [
+                    {
+                        "op": "register",
+                        "ok": true
+                    },
+                    {
+                        "op": "register",
+                        "ok": false,
+                        "error_class": "LogicException",
+                        "error_message": "The alias `@eV_Er_Y` is already registered."
+                    }
+                ]
+            }
+        },
+        {
+            "id": "aliases-unregister-builtin-fails",
+            "fn": "alias_sequence",
+            "steps": [
+                {
+                    "op": "unregister",
+                    "alias": "@daily"
+                }
+            ],
+            "out": {
+                "steps": [
+                    {
+                        "op": "unregister",
+                        "ok": false,
+                        "error_class": "LogicException",
+                        "error_message": "The alias `@daily` is a built-in alias; it can not be unregistered."
+                    }
+                ]
+            }
+        }
+    ]
+}
