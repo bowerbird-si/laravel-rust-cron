@@ -98,7 +98,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-cron/blob/main/docs
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-30 tests · 183 PHP fixtures (counted by `kit readme`)
+38 tests · 183 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->
