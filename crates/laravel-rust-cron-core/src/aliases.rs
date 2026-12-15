@@ -34,9 +34,9 @@ impl AliasRegistry {
         if expression.len() > MAX_EXPRESSION_LEN {
             return Err(CronError::ExpressionTooLong);
         }
-        if !self.is_valid(expression) {
-            return Err(CronError::InvalidAliasExpression(expression.into()));
-        }
+        let parsed = self
+            .parse(expression)
+            .map_err(|_| CronError::InvalidAliasExpression(expression.into()))?;
         if alias.len() > MAX_ALIAS_NAME_LEN {
             return Err(CronError::InvalidAliasName(
                 alias.chars().take(MAX_ALIAS_NAME_LEN).collect(),
@@ -51,7 +51,7 @@ impl AliasRegistry {
         if self.aliases.contains_key(&key) {
             return Err(CronError::AliasAlreadyRegistered(alias.into()));
         }
-        self.aliases.insert(key, expression.into());
+        self.aliases.insert(key, parsed.expression());
         Ok(())
     }
 

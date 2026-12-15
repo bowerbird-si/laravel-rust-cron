@@ -565,6 +565,47 @@ fn rejects_non_digit_numbers_and_signed_steps() {
 }
 
 #[test]
+fn alias_can_reference_another_alias_and_resolves_canonically() {
+    let mut registry = AliasRegistry::new();
+    registry.register("@nightly", "@daily").unwrap();
+    assert_eq!(registry.get("@nightly"), Some("0 0 * * *"));
+    assert_eq!(registry.parse("@nightly").unwrap().expression(), "0 0 * * *");
+    registry.register("@chained", "@nightly").unwrap();
+    assert_eq!(registry.parse("@chained").unwrap().expression(), "0 0 * * *");
+}
+
+#[test]
+fn oversized_timezone_name_is_truncated_in_error() {
+    let huge = "A".repeat(4096);
+    let err = resolve_timezone(&huge).unwrap_err();
+    match err {
+        CronError::InvalidTimezone(name) => assert!(name.len() <= 128),
+        other => panic!("expected InvalidTimezone, got {other:?}"),
+    }
+}
+
+#[test]
+fn dom_and_dow_union_orders_and_deduplicates_dst_fall_back_fold() {
+    // 2020-10-25 is Sunday (0) in Europe/London when 01:00 occurs twice (+01:00 then +00:00).
+    let tz = resolve_timezone("Europe/London").unwrap();
+    let cron = CronExpression::parse("0 1 25 10 0").unwrap();
+    let before = "2020-10-25T00:00:00+01:00"
+        .parse::<Timestamp>()
+        .unwrap()
+        .to_zoned_datetime(tz.clone());
+    let first = cron
+        .next_run_date_with(&before, &RunOptions::default().nth(0))
+        .unwrap();
+    let second = cron
+        .next_run_date_with(&before, &RunOptions::default().nth(1))
+        .unwrap();
+    assert_eq!(first.offset().seconds(), 3600);
+    assert_eq!(second.offset().seconds(), 0);
+    assert!(cron.is_due(&first));
+    assert!(cron.is_due(&second));
+}
+
+#[test]
 fn public_types_are_send_and_sync() {
     fn check<T: Send + Sync>() {}
     check::<AliasRegistry>();

@@ -1,4 +1,4 @@
-//! Rust port of dragonmantank/cron-expression: parse and validate cron expressions and compute run dates with timezones and DST.
+//! Cron expressions, run date calculation, and validation for Laravel for Rust.
 //!
 //! Upstream: <https://github.com/dragonmantank/cron-expression>
 //!
@@ -7,6 +7,21 @@
 //! ```
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
+
+mod clock;
+mod provider;
+mod registry;
+mod rule;
+
+pub use clock::CronExpressionExt;
+pub use laravel_rust_cron_core::{
+    AliasRegistry, CronError, CronExpression, DEFAULT_MAX_ITERATION_COUNT, FieldPosition, MAX_ALIAS_NAME_LEN,
+    MAX_EXPRESSION_LEN, MAX_FIELD_LEN, MAX_ITERATION_COUNT_LIMIT, MAX_LIST_ITEMS, MAX_MULTIPLE_RUN_DATES,
+    MultipleRunOptions, RunOptions, jiff, resolve_timezone,
+};
+pub use provider::CronServiceProvider;
+pub use registry::CronRegistry;
+pub use rule::{CronRule, DEFAULT_VALIDATION_MESSAGE};
 
 /// The version of this crate.
 ///

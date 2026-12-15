@@ -71,9 +71,16 @@ impl MultipleRunOptions {
     }
 }
 
+const MAX_TIMEZONE_NAME_LEN: usize = 128;
+
 /// Resolve a timezone name such as `America/New_York` or a fixed offset such as `+05:45`.
 /// PHP: `DateTimeZone::__construct`.
 pub fn resolve_timezone(tz_name: &str) -> Result<TimeZone, CronError> {
+    if tz_name.len() > MAX_TIMEZONE_NAME_LEN {
+        return Err(CronError::InvalidTimezone(
+            tz_name.chars().take(MAX_TIMEZONE_NAME_LEN).collect(),
+        ));
+    }
     DateTimeParser::new()
         .parse_time_zone(tz_name)
         .map_err(|_| CronError::InvalidTimezone(tz_name.into()))
@@ -83,11 +90,28 @@ impl CronExpression {
     /// Check the current local minute, ignoring seconds. For example, `@hourly` is due at 09:00:30.
     /// PHP: `CronExpression::isDue`.
     pub fn is_due(&self, current_time: &ZonedDateTime) -> bool {
+        if self.max_iteration_count == 0 {
+            return false;
+        }
         let Some(current) = truncate_minute(current_time) else {
             return false;
         };
-        self.run_date(&current, 0, true, false)
-            .is_some_and(|date| date == current)
+        if !self.field(Month).matches(&current, current.month()) {
+            return false;
+        }
+        let dom = self.field(DayOfMonth);
+        let dow = self.field(DayOfWeek);
+        let day_matches = if dom.unconstrained() {
+            dow.matches(&current, current.weekday().to_sunday_zero_offset())
+        } else if dow.unconstrained() {
+            dom.matches(&current, current.day())
+        } else {
+            dom.matches(&current, current.day())
+                || dow.matches(&current, current.weekday().to_sunday_zero_offset())
+        };
+        day_matches
+            && hour_matches(self.field(Hour), &current, false)
+            && self.field(Minute).matches(&current, current.minute())
     }
 
     /// Check the current minute in a supplied zone, for example `TimeZone::UTC`.

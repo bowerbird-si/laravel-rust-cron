@@ -15,18 +15,52 @@ that PHP itself generates.
 
 ```toml
 [dependencies]
+laravel-rust = { version = "0.3", default-features = false }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["macros", "rt"] }
 laravel-rust-cron = { git = "https://github.com/bowerbird-si/laravel-rust-cron" }
 ```
 
 ```rust
-//! Quick start: the README shows this program, and CI builds and runs it.
+//! Evaluate a schedule across a DST change and validate a custom alias in Laravel.
 
-fn main() {
-    println!("laravel-rust-cron {}", laravel_rust_cron::version());
+use laravel::{Application, validation::Validate};
+use laravel_rust_cron::{CronExpression, CronRule, CronServiceProvider, jiff::ZonedDateTime};
+use serde::Deserialize;
+
+#[derive(Deserialize, Validate)]
+struct Schedule {
+    #[validate(required, CronRule::new())]
+    expression: String,
+}
+
+#[tokio::main(flavor = "current_thread")]
+async fn main() -> laravel::Result<()> {
+    let sunday = CronExpression::parse("0 1 * * 0")?;
+    let before_change: ZonedDateTime = "2021-03-28T00:00:00+00:00[Europe/London]".parse()?;
+    assert!(!sunday.is_due(&before_change));
+    let next = sunday.next_run_date(&before_change)?;
+    println!("Next run: {next}"); // 2021-03-28T02:00:00+01:00[Europe/London]
+
+    let app = Application::configure()
+        .with_providers(|providers| {
+            providers.add(CronServiceProvider::new().alias("@sunday", "0 1 * * 0"));
+        })
+        .try_create()?;
+    app.boot().await?;
+    app.scope(async || {
+        let input = Schedule {
+            expression: "@sunday".into(),
+        };
+        input.validate().await
+    })
+    .await?;
+
+    Ok(())
 }
 ```
 
-The same program is [`crates/laravel-rust-cron/examples/quickstart.rs`](https://github.com/bowerbird-si/laravel-rust-cron/blob/main/crates/laravel-rust-cron/examples/quickstart.rs);
+The same program is [`crates/laravel-rust-cron/examples/quickstart.rs`](https://github.com/bowerbird-si/laravel-rust-cron/blob/main/crates/laravel-rust-cron/examples/quickstart.rs).
 CI builds and runs it.
 
 ## PHP parity
@@ -59,12 +93,12 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-cron/blob/main/docs
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-cron` | none | — | — | 1.99 |
+| `laravel-rust-cron` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
 | `laravel-rust-cron-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-18 tests · 183 PHP fixtures (counted by `kit readme`)
+30 tests · 183 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

@@ -14,9 +14,8 @@ authors = ["Bowerbird SI"]
 [workspace.dependencies]
 jiff = { version = "1", features = ["tzdb-bundle-always"] }
 thiserror = "2"
+laravel-rust = { version = "0.3", default-features = false }
 
-# The framework, when a crate needs it (add `laravel-rust.workspace = true` to that crate):
-# laravel-rust = { version = "0.3", default-features = false }
 [workspace.lints.rust]
 unsafe_code = "forbid"
 missing_docs = "deny"
