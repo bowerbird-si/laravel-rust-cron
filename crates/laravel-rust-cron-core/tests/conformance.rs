@@ -606,6 +606,87 @@ fn dom_and_dow_union_orders_and_deduplicates_dst_fall_back_fold() {
 }
 
 #[test]
+fn midnight_dst_spring_forward_advances_across_month_boundary() {
+    // America/Asuncion jumps 2023-10-01 00:00-04:00 -> 01:00-03:00 on a month boundary.
+    let tz = resolve_timezone("America/Asuncion").unwrap();
+    let start = "2023-10-01T02:00:00Z"
+        .parse::<Timestamp>()
+        .unwrap()
+        .to_zoned_datetime(tz.clone());
+
+    let at_01 = CronExpression::parse("0 1 * * *").unwrap();
+    let next_01 = at_01.next_run_date(&start).unwrap();
+    assert_eq!(
+        next_01.timestamp(),
+        "2023-10-01T04:00:00Z".parse::<Timestamp>().unwrap()
+    );
+    assert_eq!(next_01.to_string(), "2023-10-01T01:00:00-03:00[America/Asuncion]");
+    assert!(at_01.is_due(&next_01));
+
+    let batch_01 = at_01
+        .multiple_run_dates(3, &start, &MultipleRunOptions::default())
+        .unwrap();
+    assert_eq!(
+        batch_01.iter().map(ToString::to_string).collect::<Vec<_>>(),
+        vec![
+            "2023-10-01T01:00:00-03:00[America/Asuncion]",
+            "2023-10-02T01:00:00-03:00[America/Asuncion]",
+            "2023-10-03T01:00:00-03:00[America/Asuncion]",
+        ]
+    );
+
+    let at_midnight = CronExpression::parse("0 0 * * *").unwrap();
+    let next_midnight = at_midnight.next_run_date(&start).unwrap();
+    assert_eq!(
+        next_midnight.to_string(),
+        "2023-10-01T01:00:00-03:00[America/Asuncion]"
+    );
+    assert!(at_midnight.is_due(&next_midnight));
+}
+
+#[test]
+fn last_weekday_occurrence_boundary_six_days_before_month_end() {
+    // January 2026 has 31 days; Sunday Jan 25 has 31 - 25 = 6 remaining days (< 7).
+    let cron = CronExpression::parse("0 0 * * 0L").unwrap();
+    assert!(cron.is_due(&utc("2026-01-25T00:00:00Z")));
+    assert!(!cron.is_due(&utc("2026-01-18T00:00:00Z")));
+    assert_eq!(
+        cron.next_run_date(&utc("2026-01-01T00:00:00Z")).unwrap(),
+        utc("2026-01-25T00:00:00Z")
+    );
+}
+
+#[test]
+fn lowercase_literals_evaluate_identically_to_uppercase() {
+    let cron = CronExpression::parse("0 1 15 jul mon,Wed,FRi").unwrap();
+    assert_eq!(
+        cron.next_run_date(&utc("2019-11-14T00:00:00Z")).unwrap(),
+        utc("2020-07-01T01:00:00Z")
+    );
+}
+
+#[test]
+fn documented_edge_case_differences_from_php() {
+    // Budget applies consistently even when '?' is used in day-of-month.
+    let mut cron = CronExpression::parse("0 0 ? * MON").unwrap();
+    cron.set_max_iteration_count(1).unwrap();
+    assert_eq!(
+        cron.next_run_date(&utc("2026-02-02T00:00:00Z")),
+        Err(CronError::ImpossibleExpression)
+    );
+
+    // '?' is rejected inside a comma list.
+    assert!(!CronExpression::is_valid("0 0 * * 1,?"));
+
+    // Stepped 6-0/2 resolves 0 -> 7 and evaluates cleanly to Saturday instead of throwing.
+    let sat = CronExpression::parse("0 0 * * 6-0/2").unwrap();
+    assert_eq!(
+        sat.next_run_date(&utc("2026-02-01T00:00:00Z")).unwrap(),
+        utc("2026-02-07T00:00:00Z")
+    );
+}
+
+#[test]
 fn public_types_are_send_and_sync() {
     fn check<T: Send + Sync>() {}
     check::<AliasRegistry>();

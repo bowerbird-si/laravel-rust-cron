@@ -135,7 +135,10 @@ upstream = "Case-insensitive month (JAN-DEC) and day-of-week (MON-SUN) literals"
 status = "covered"
 core = true
 tests = [
+  "crates/laravel-rust-cron-core/tests/conformance.rs::parsing_and_formatting_match_php",
   "crates/laravel-rust-cron-core/tests/conformance.rs::next_and_previous_dates_match_php",
+  "crates/laravel-rust-cron-core/tests/conformance.rs::lowercase_literals_evaluate_identically_to_uppercase",
+  "conformance/fixtures/parse.json#parse-literals-mixed-case",
   "conformance/fixtures/schedule.json#prev-jan-27-month-rollback",
   "conformance/fixtures/schedule.json#next-dow-mon-fri-literal",
 ]
@@ -194,6 +197,7 @@ status = "covered"
 core = true
 tests = [
   "crates/laravel-rust-cron-core/tests/conformance.rs::next_and_previous_dates_match_php",
+  "crates/laravel-rust-cron-core/tests/conformance.rs::last_weekday_occurrence_boundary_six_days_before_month_end",
   "conformance/fixtures/schedule.json#next-dow-last-sunday-7l",
   "conformance/fixtures/schedule.json#next-dow-last-friday-literal-year-rollover",
 ]
@@ -227,9 +231,9 @@ tests = [
 
 [[ability]]
 id = "field.custom_factory"
-upstream = "FieldFactoryInterface / FieldInterface custom field factory injection"
+upstream = "FieldFactoryInterface, FieldInterface, and standalone field helpers (AbstractField::getRangeForExpression, HoursField::getPastTransition)"
 status = "diverged"
-reason = "The core uses a fixed, typed set of cron fields. PHP callers that supplied custom field factories need to apply their custom scheduling logic outside the parser."
+reason = "The core parses expressions into a fixed, typed five-field representation rather than exposing PHP's runtime field factory or standalone field classes (such as AbstractField::getRangeForExpression and HoursField::getPastTransition). Apply custom scheduling constraints outside the parser."
 
 # ---------------------------------------------------------------------------
 # Schedule evaluation, timezones, and DST
@@ -289,6 +293,7 @@ core = true
 tests = [
   "crates/laravel-rust-cron-core/tests/conformance.rs::timezone_and_dst_match_php",
   "crates/laravel-rust-cron-core/tests/conformance.rs::timezone_names_support_offsets_and_reject_invalid_names",
+  "crates/laravel-rust-cron-core/tests/conformance.rs::midnight_dst_spring_forward_advances_across_month_boundary",
   "conformance/fixtures/dst.json#tz-uses-input-timezone-when-arg-omitted",
   "conformance/fixtures/dst.json#dst-london-spring-forward-next-before-gap",
   "conformance/fixtures/dst.json#dst-london-fall-back-every-other-hour-even-fwd",
@@ -306,6 +311,7 @@ tests = [
   "crates/laravel-rust-cron-core/tests/conformance.rs::multiple_run_dates_match_php",
   "crates/laravel-rust-cron-core/tests/conformance.rs::next_and_previous_dates_match_php",
   "crates/laravel-rust-cron-core/tests/conformance.rs::iteration_and_total_limits_include_the_boundary",
+  "crates/laravel-rust-cron-core/tests/conformance.rs::documented_edge_case_differences_from_php",
   "conformance/fixtures/schedule.json#multi-stops-early-on-low-max-iterations",
   "conformance/fixtures/schedule.json#multi-far-future-with-raised-max-iterations",
   "conformance/fixtures/schedule.json#next-impossible-feb-31-hits-iteration-limit",

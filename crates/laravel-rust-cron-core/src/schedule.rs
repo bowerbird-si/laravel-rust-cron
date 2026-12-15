@@ -404,22 +404,27 @@ fn move_hour(field: &Field, date: &ZonedDateTime, invert: bool) -> Option<ZonedD
         date.hour() >= target
     };
     if wraps {
-        let (hours, expected_hour, day_delta) = if invert {
-            (-(hour + 1), 23, -1)
+        let (hours, expected_hour, expected_date) = if invert {
+            (-(hour + 1), 23, date.date().yesterday().ok()?)
         } else {
-            (24 - hour, 0, 1)
+            (24 - hour, 0, date.date().tomorrow().ok()?)
         };
         next = shift(&next, hours * 3600)?;
-        if next.day() != date.day() + day_delta && next.hour() != expected_hour {
+        if next.date() != expected_date && next.hour() != expected_hour {
             next = shift(&next, date.offset().seconds() - next.offset().seconds())?;
         }
     }
-    next = shift(&next, i32::from(target - next.hour()) * 3600)?;
+    if !(!invert && wraps && next.hour() > target) {
+        next = shift(&next, i32::from(target - next.hour()) * 3600)?;
+    }
     let tz = date.time_zone();
     if tz.to_offset_info(date.timestamp()).dst().is_std()
         && tz.to_offset_info(next.timestamp()).dst().is_dst()
+        && next.hour() != target
+        && let Some(earlier) = shift(&next, -3600)
+        && earlier.hour() == target
     {
-        next = shift(&next, -3600)?;
+        next = earlier;
     }
 
     next = set_hour_minute(&next, next.hour(), invert)?;

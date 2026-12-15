@@ -80,9 +80,11 @@ Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/larav
 ## Differences from PHP
 
 - `LW` runs on the last weekday of the month. PHP 3.6.1 can select a day near the start of the month because of a day-zero conversion. [Upstream issue #168](https://github.com/dragonmantank/cron-expression/issues/168).
-- The parser uses a fixed set of fields. Implement custom scheduling rules outside the parser when migrating from a PHP field factory.
+- The parser uses a fixed set of fields and does not expose PHP's `FieldFactoryInterface`, `FieldInterface`, or standalone field helpers (`AbstractField::getRangeForExpression`, `HoursField::getPastTransition`). Implement custom scheduling rules outside the parser.
+- Midnight spring-forward transitions across month boundaries (for example `0 1 * * *` in `America/Asuncion` on `2023-10-01`) advance to the first existing hour instead of failing with `ImpossibleExpression`.
+- `set_max_iteration_count` applies consistently to every expression (including `?` and combined day-of-month/day-of-week schedules), `?` is rejected inside comma lists such as `1,?`, and stepped day-of-week `6-0/2` resolves `0` to Sunday (`7`) instead of throwing `OutOfRangeException`.
 - Failed edits leave the existing expression intact. Matches from both day fields count once per instant.
-- Inputs are capped at 1,024 bytes per expression, 256 bytes per field, 128 items per list and 64 bytes per alias name. Searches allow up to 100,000 iterations per search and up to 10,000 requested run dates.
+- Inputs are capped at 1,024 bytes per expression, 256 bytes per field, 128 items per list, 64 bytes per alias name, and 128 bytes per timezone name. Searches allow up to 100,000 iterations per search and up to 10,000 requested run dates.
 
 ## Installation and configuration
 
@@ -98,7 +100,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-cron/blob/main/docs
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-38 tests · 183 PHP fixtures (counted by `kit readme`)
+42 tests · 183 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->
