@@ -6,6 +6,13 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
+Requires `laravel-rust` 0.3 for `laravel-rust-cron`. `laravel-rust-cron-core` is framework-free.
+
 ### Added
 
-- The package scaffold.
+- Framework-free `laravel-rust-cron-core` crate porting `dragonmantank/cron-expression` v3.6.1 on `jiff` 1.x: five-field cron parsing, validation, `@`-macros, `L`/`W`/`LW`/`#`/`?` modifiers, day-of-month/day-of-week union semantics, scoped `AliasRegistry`, and bounded parsing/search limits.
+- Timezone and DST evaluation (`is_due`, `next_run_date`, `previous_run_date`, `multiple_run_dates`) across spring-forward gaps, fall-back folds, midnight transitions, and 30- or 45-minute offsets, verified against 183 PHP 8.5 fixtures.
+- Laravel for Rust 0.3 adapter crate (`laravel-rust-cron`) providing `CronRule`, `CronServiceProvider`, `CronRegistry`, and `CronExpressionExt` bound to `laravel::now()` and `Application::travel_to`.
+- User documentation in `docs/` (`getting-started`, `expressions`, `timezones-and-dst`, `cookbook`, `migrating-from-php`, `troubleshooting`, and `home.toml`).

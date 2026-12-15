@@ -13,14 +13,14 @@ Add the Laravel adapter to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-laravel-rust-cron = { git = "https://github.com/bowerbird-si/laravel-rust-cron" }
+laravel-rust-cron = "0.1"
 ```
 
 Or add the framework-free core crate alone:
 
 ```toml
 [dependencies]
-laravel-rust-cron-core = { git = "https://github.com/bowerbird-si/laravel-rust-cron" }
+laravel-rust-cron-core = "0.1"
 ```
 
 ## Parse and evaluate a schedule

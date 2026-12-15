@@ -28,7 +28,7 @@ source = "self"
 
 [parity]
 level = "full"
-verified = 2026-12-14
+verified = 2026-12-15
 
 # ---------------------------------------------------------------------------
 # Parsing, validation, inspection, and mutation
