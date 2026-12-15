@@ -157,10 +157,12 @@ tests = [
 [[ability]]
 id = "field.dom.nearest_weekday"
 upstream = "Day-of-month <day>W (nearest Monday-Friday within the same month)"
-status = "covered"
+status = "diverged"
 core = true
+reason = "Matches PHP for every valid calendar day in a month; when <day> exceeds a short month's length and its rolled-over date lands on a weekend (for example 31W in February 2019), Rust skips the month instead of throwing RuntimeException('Unable to return nearest weekday')."
 tests = [
   "crates/laravel-rust-cron-core/tests/conformance.rs::next_and_previous_dates_match_php",
+  "crates/laravel-rust-cron-core/tests/conformance.rs::documented_edge_case_differences_from_php",
   "conformance/fixtures/schedule.json#next-dom-nearest-weekday-1w-saturday-stays-in-month",
   "conformance/fixtures/schedule.json#next-dom-nearest-weekday-31w-sunday-to-friday",
 ]

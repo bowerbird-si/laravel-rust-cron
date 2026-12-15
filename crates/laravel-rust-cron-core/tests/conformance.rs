@@ -642,6 +642,18 @@ fn midnight_dst_spring_forward_advances_across_month_boundary() {
         "2023-10-01T01:00:00-03:00[America/Asuncion]"
     );
     assert!(at_midnight.is_due(&next_midnight));
+
+    let batch_midnight = at_midnight
+        .multiple_run_dates(3, &start, &MultipleRunOptions::default())
+        .unwrap();
+    assert_eq!(
+        batch_midnight.iter().map(ToString::to_string).collect::<Vec<_>>(),
+        vec![
+            "2023-10-01T01:00:00-03:00[America/Asuncion]",
+            "2023-10-02T00:00:00-03:00[America/Asuncion]",
+            "2023-10-03T00:00:00-03:00[America/Asuncion]",
+        ]
+    );
 }
 
 #[test]
@@ -683,6 +695,13 @@ fn documented_edge_case_differences_from_php() {
     assert_eq!(
         sat.next_run_date(&utc("2026-02-01T00:00:00Z")).unwrap(),
         utc("2026-02-07T00:00:00Z")
+    );
+
+    // 31W in February 2019 (rolled-over 2019-03-03 is Sunday) skips the month instead of throwing.
+    let nearest = CronExpression::parse("0 0 31W * *").unwrap();
+    assert_eq!(
+        nearest.next_run_date(&utc("2019-02-01T00:00:00Z")).unwrap(),
+        utc("2019-03-29T00:00:00Z")
     );
 }
 

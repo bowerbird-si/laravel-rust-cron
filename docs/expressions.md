@@ -28,7 +28,7 @@ Month names (`JAN` through `DEC`) and weekday names (`MON` through `SUN`) are AS
 | `a-b` | All five | Inclusive range, including literal ranges like `MON-FRI` or `JAN-MAR`. |
 | `*/n`, `a-b/n` | All five | Every `n`th value in the range. Numeric bases without a dash (such as `0/5` or `1/10`) and zero or negative steps are rejected. |
 | `L` | Day of month | Last calendar day of the month (28, 29, 30, or 31). |
-| `<day>W` | Day of month | Nearest weekday (Monday–Friday) to `<day>` without crossing the month boundary when `<day>` exists in the month (days exceeding a short month's length follow PHP's calendar rollover). Cannot be combined in a comma list. |
+| `<day>W` | Day of month | Nearest weekday (Monday–Friday) to `<day>` without crossing the month boundary when `<day>` exists in the month (when `<day>` exceeds a short month's length, weekday rollovers match PHP while weekend rollovers skip the month instead of throwing). Cannot be combined in a comma list. |
 | `LW` | Day of month | Last weekday (Monday–Friday) of the month. |
 | `<dow>L` | Day of week | Last occurrence of that weekday in the month (for example `5L`, `FRIL`, `0L`, `7L`). |
 | `<dow>#<nth>` | Day of week | The `nth` occurrence (`1`–`5`) of that weekday in the month (for example `MON#1`, `5#2`, `SUN#3`). Lists such as `MON#1,MON#3` are supported. |
