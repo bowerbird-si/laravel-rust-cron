@@ -16,7 +16,7 @@ authors.workspace = true
 
 [dependencies]
 laravel-rust.workspace = true
-laravel-rust-cron-core = { version = "0.1.0", path = "../laravel-rust-cron-core" }
+laravel-rust-cron-core = { version = "0.2.0", path = "../laravel-rust-cron-core" }
 
 [dev-dependencies]
 serde = { version = "1", features = ["derive"] }
