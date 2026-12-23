@@ -95,7 +95,7 @@ fn preview_runs(
 
 **Goal:** Verify that a scheduled task reports due at the exact expected minute in a local timezone without depending on the wall clock.
 
-**Setup:** Uses `Application::travel_to` from `laravel-rust` 0.3 and the `CronExpressionExt` trait from `laravel-rust-cron`.
+**Setup:** Uses `Application::travel_to` from `laravel-rust` 0.5 and the `CronExpressionExt` trait from `laravel-rust-cron`.
 
 **Complete code:**
 

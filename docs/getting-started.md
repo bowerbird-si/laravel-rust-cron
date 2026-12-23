@@ -5,7 +5,7 @@ Install laravel-rust-cron, evaluate your first cron expression across a timezone
 ## Prerequisites
 
 - Rust 1.99 or newer (edition 2024).
-- `laravel-rust` 0.4 if you use the Laravel adapter crate (`laravel-rust-cron`). For framework-free projects, depend only on `laravel-rust-cron-core`.
+- `laravel-rust` 0.5 if you use the Laravel adapter crate (`laravel-rust-cron`). For framework-free projects, depend only on `laravel-rust-cron-core`.
 
 ## Installation
 
@@ -13,14 +13,14 @@ Add the Laravel adapter to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-laravel-rust-cron = "0.2"
+laravel-rust-cron = "0.3"
 ```
 
 Or add the framework-free core crate alone:
 
 ```toml
 [dependencies]
-laravel-rust-cron-core = "0.2"
+laravel-rust-cron-core = "0.3"
 ```
 
 ## Parse and evaluate a schedule

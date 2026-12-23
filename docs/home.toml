@@ -1,6 +1,6 @@
 tagline = "Rust port of dragonmantank/cron-expression: parse cron expressions and compute run dates with timezones and DST."
 lead = "Parses five-field cron expressions, @-macros, L/W/LW/#/? modifiers, and custom aliases with bounded input and search limits, and computes due checks and next or previous runs across IANA timezones and DST transitions. Verified against 183 PHP-generated fixtures."
-install = "cargo add laravel-rust-cron@0.1"
+install = "cargo add laravel-rust-cron@0.3"
 
 [[feature]]
 title = "Full five-field cron syntax"
